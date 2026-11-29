@@ -191,7 +191,9 @@ export class PersistentStrategyController {
   }
 
   static async create(runtime: GameRuntime, registry: GameOsModeRegistry): Promise<PersistentStrategyController> {
-    const store = await openGameOsIndexedDbContinuityStore()
+    // Existing worlds use the original database. Keep the same wire format across pin changes.
+    const storage = { indexedDB: globalThis.indexedDB, legacyStorage: true }
+    const store = await openGameOsIndexedDbContinuityStore(storage)
     try {
       return new PersistentStrategyController(runtime, store, registry)
     } catch (error) {

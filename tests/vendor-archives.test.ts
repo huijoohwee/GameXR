@@ -64,26 +64,26 @@ function assertCanonicalArchiveText(value: string, label: string): void {
 
 for (const dependency of [
   {
-    archive: '../vendor/agenticgraph-apple-spatial-input-0.1.0.tgz',
-    lockKey: 'node_modules/@agenticgraph/apple-spatial-input',
-    packageName: '@agenticgraph/apple-spatial-input',
-    sha256: '06ce0ee14b53a97f5981df38d66f0b83bdb0aedd8b54a313b02aa47ca4a7028b',
+    archive: '../vendor/agentic-graph-apple-spatial-input-0.1.0.tgz',
+    lockKey: 'node_modules/@agentic-graph/apple-spatial-input',
+    packageName: '@agentic-graph/apple-spatial-input',
+    sha256: 'ed1fe56f0dab852af6077b23e279483fa1463b5af9a82e3f4aa6270df3f60d26',
     requiredText: [
-      'agenticgraph.flight-model/v1',
-      '@agenticgraph/apple-spatial-input',
+      'agentic-graph.flight-model/v1',
+      '@agentic-graph/apple-spatial-input',
     ],
   },
   {
     archive: '../vendor/grph-shared-0.0.0.tgz',
     lockKey: 'node_modules/grph-shared',
     packageName: 'grph-shared',
-    sha256: '12b943cd79be56c258b3fd4a97dac1c0db7ffc334719942376fb5f3c38ad5363',
+    sha256: '8958f49f87208e6a0f89c573d7e88d3e96036a0b04a9ae590eff420c38492956',
     requiredText: [
-      'agenticgraph.inspect_game_os',
-      'agenticgraph.control_local_world',
-      'agenticgraph.game-os-world/v1',
-      'GitHub/agenticgraph/docs',
-      'AG_TOKEN_DEFS',
+      'agentic-graph.inspect_game_os',
+      'agentic-graph.control_local_world',
+      'agentic-graph.game-os-world/v1',
+      'openGameOsIndexedDbContinuityStore',
+      'agenticgraph-game-os',
     ],
   },
 ] as const) {
@@ -99,7 +99,19 @@ for (const dependency of [
     assert.equal(actualIntegrity, expectedIntegrity)
     assert.equal(actualSha256, dependency.sha256)
     assert.ok(packageManifest, 'archive must contain package/package.json')
-    assert.equal(JSON.parse(packageManifest.payload.toString('utf8')).name, dependency.packageName)
+    const manifest = JSON.parse(packageManifest.payload.toString('utf8'))
+    assert.equal(manifest.name, dependency.packageName)
+    if (dependency.packageName === 'grph-shared') {
+      assert.deepEqual(Object.keys(manifest.exports).sort(), ['./game-os', './game-os/index'])
+      assert.deepEqual(manifest.dependencies ?? {}, {})
+      assert.deepEqual(manifest.peerDependencies ?? {}, {})
+      assert.deepEqual(manifest.source, {
+        repository: 'github.com/huijoohwee/agentic-graph', revision: '541cc3d9efe53b92097c1984c2f41f6cc31868c7',
+        path: 'grph-shared/src/game-os/index.ts', sha256: '83901279c5b2e8b7c0c7a08c93440c67e72052bba0edb37432d701af7d314d3e',
+      })
+      for (const member of members) assert.match(member.name,
+        /^package\/(?:package\.json|ASSET-LICENSES\.md|dist\/(?:game-os\/[a-zA-Z]+|hash\/stringHash)\.(?:js|d\.ts))$/u)
+    }
 
     assertCanonicalArchiveText(dependency.archive, 'archive filename contains a retired identity')
     assertCanonicalArchiveText(tarBytes.toString('latin1'), 'raw tar payload contains a retired identity')
@@ -116,17 +128,17 @@ for (const dependency of [
   })
 }
 
-test('narrow spatial policy archive binds the exact Graph source without changing the flight/world package', () => {
+test('narrow spatial policy archive binds the exact Graph source at the same revision as the Game OS package', () => {
   const bytes = readFileSync(new URL('../vendor/agentic-graph-spatial-review-0.1.0.tgz', import.meta.url))
   assert.equal(`sha512-${createHash('sha512').update(bytes).digest('base64')}`, packageLock.packages?.['node_modules/@agentic-graph/spatial-review']?.integrity)
-  assert.equal(createHash('sha256').update(bytes).digest('hex'), '167c71cc54a60848cc649db6f7f5d59eb902adbb63cbbfc98b880a1d61a20c99')
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), 'ee3847a40c5017f157ae6864c61f819782a42f8658d1a642b86e29828a288b42')
   const members = unpackTar(gunzipSync(bytes))
   assert.deepEqual(members.map(row => row.name).sort(), ['package/index.d.ts', 'package/index.js', 'package/package.json'])
   const manifest = JSON.parse(members.find(row => row.name === 'package/package.json')!.payload.toString('utf8'))
   assert.equal(manifest.name, '@agentic-graph/spatial-review')
   assert.equal(manifest.version, '0.1.0')
   assert.deepEqual(manifest.source, {
-    repository: 'github.com/huijoohwee/agentic-graph', revision: '14f993caba1a3ee1e3edb8b435d240c34c34339c',
+    repository: 'github.com/huijoohwee/agentic-graph', revision: '541cc3d9efe53b92097c1984c2f41f6cc31868c7',
     path: 'grph-shared/src/spatial-review/index.ts', sha256: '9790bdedde321b3f2bb7cb46fd8bcdebf5b22e3516491d7debc9ef4fc690cafc',
   })
   assert.deepEqual(manifest.dependencies ?? {}, {})

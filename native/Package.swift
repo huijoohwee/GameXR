@@ -15,7 +15,7 @@ let package = Package(
     dependencies: [
         .package(
             url: "https://github.com/huijoohwee/knowgrph.git",
-            revision: "19f9da8bc537b782e23ae7669c4a919d94171529"
+            revision: "541cc3d9efe53b92097c1984c2f41f6cc31868c7"
         )
     ],
     targets: [

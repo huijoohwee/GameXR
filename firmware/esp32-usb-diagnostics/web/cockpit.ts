@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 import { DeviceOrientationController } from '@gamexr/motion';
 import { CameraView } from '@gamexr/camera';
-import { DEFAULT_APPLE_SPATIAL_INPUT_PROFILE } from '@agenticgraph/apple-spatial-input';
+import { DEFAULT_APPLE_SPATIAL_INPUT_PROFILE } from '@agentic-graph/apple-spatial-input';
 import { BenchClient } from './bench-client.mjs';
 import { CockpitInput } from './cockpit-input.ts';
 import { CockpitControls } from './cockpit-controls.ts';

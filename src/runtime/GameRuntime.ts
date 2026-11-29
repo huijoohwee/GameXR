@@ -12,7 +12,7 @@ import {
 import {
   createFlightSimCameraProfile,
   resolveFlightSimFollowTarget,
-} from '@agenticgraph/apple-spatial-input/camera'
+} from '@agentic-graph/apple-spatial-input/camera'
 import type { GameOsWorldState } from 'grph-shared/game-os/index'
 import { validateSceneManifest } from '../config/manifest.ts'
 import { refuse, spatialValuesEqual } from '@agentic-graph/spatial-review'

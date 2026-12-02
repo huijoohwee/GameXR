@@ -2,7 +2,7 @@ import defaultManifestJson from '../../shared/default-scene.json' with { type: '
 import {
   APPLE_SPATIAL_INPUT_PROFILE_LIMITS,
   APPLE_SPATIAL_INPUT_SCHEMA,
-} from '@agenticgraph/apple-spatial-input/profile'
+} from '@agentic-graph/apple-spatial-input/profile'
 import type {
   EnvironmentId,
   ManifestValidationResult,

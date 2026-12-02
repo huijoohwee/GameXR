@@ -48,13 +48,28 @@ for doc in [plan, root / 'docs/DRONE-CONTROL.md', evidence.parent / 'history' / 
         if not (doc.parent / link.split('#')[0]).resolve().exists():
             missing.append(str(doc) + ': ' + link)
 check('local-links', not missing)
-unchanged = subprocess.check_output(['git', 'diff', snapshot['base_revision'],
-    '--name-only', '--diff-filter=MDRT', '--', 'tests', 'browser-tests', 'native', 'vendor', 'src/mcp'], cwd=root, text=True)
-check('existing-tests-native-shared-pins-and-game-api-preserved', not unchanged.strip())
+previous = snapshot['previous_candidate_snapshot']
+previous_bytes = subprocess.check_output(
+    ['git', 'show', previous['revision'] + ':' + previous['path']], cwd=root)
+check('previous-candidate-snapshot-preserved', hashlib.sha256(previous_bytes).hexdigest() == previous['sha256'])
+
+# Keep the original base and allow only the exact migration delta recorded with
+# the source fingerprints. Unrelated guarded edits still fail the comparison.
+protected_paths = ['tests', 'browser-tests', 'native', 'vendor', 'src/mcp']
+fields = subprocess.check_output(['git', 'diff', '--name-status', '--no-renames', '-z',
+    snapshot['base_revision'], '--', *protected_paths], cwd=root, text=True).split('\0')[:-1]
+if len(fields) % 2 != 0:
+    raise ValueError("Incomplete Git change inventory")
+observed = dict(zip(fields[1::2], fields[::2]))
+expected = snapshot['source_change']['preservation_diff']
+check('existing-tests-native-shared-pins-and-game-api-preserved',
+      observed == expected and all(
+          status in ('A', 'D', 'M') and (name in snapshot['files']) == (status != 'D')
+          for name, status in expected.items()))
 guideline = root / snapshot['guideline']['archive']
 check('guideline-input-bound', guideline.is_file() and sha(guideline) == front['guideline_sha256'])
 report = {'schema': 'drone-host-provenance-check/v1', 'checks': results,
           'passed': all(result['passed'] for result in results), 'missing_links': missing,
-          'scope': '11 selected structural/provenance checks; no exhaustive guideline alignment claim'}
+          'scope': '12 selected structural/provenance checks; no exhaustive guideline alignment claim'}
 print(json.dumps(report, indent=2))
 raise SystemExit(0 if report['passed'] else 1)

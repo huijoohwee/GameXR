@@ -2,22 +2,17 @@
 
 AgenticGraph is the backend SSOT for Apple spatial input, deterministic flight, and follow-camera projection. GameXR differs only in frontend visuals, interaction presentation, scene configuration, and local persistence.
 
-## Immutable consumer pins
+## Protected Graph pins — reference implementation
 
-- Protected AgenticGraph revision: `19f9da8bc537b782e23ae7669c4a919d94171529`.
-- Browser package: `@agenticgraph/apple-spatial-input@0.1.0`, stored as `vendor/agenticgraph-apple-spatial-input-0.1.0.tgz`.
-- Apple archive SHA-256: `06ce0ee14b53a97f5981df38d66f0b83bdb0aedd8b54a313b02aa47ca4a7028b`.
-- `grph-shared` archive SHA-256: `12b943cd79be56c258b3fd4a97dac1c0db7ffc334719942376fb5f3c38ad5363`.
+All three archives were built from protected Graph revision `541cc3d9efe53b92097c1984c2f41f6cc31868c7`, using Node 24.15.0 and npm 11.12.1. Two clean builds produced identical bytes.
 
-## Vendor provenance
+| Package | Archive SHA-256 |
+|---|---|
+| `@agentic-graph/apple-spatial-input` | `ed1fe56f0dab852af6077b23e279483fa1463b5af9a82e3f4aa6270df3f60d26` |
+| `grph-shared` (Game OS subpaths) | `8958f49f87208e6a0f89c573d7e88d3e96036a0b04a9ae590eff420c38492956` |
+| `@agentic-graph/spatial-review` | `ee3847a40c5017f157ae6864c61f819782a42f8658d1a642b86e29828a288b42` |
 
-Both archives are built from independent clean extractions of protected AgenticGraph revision `19f9da8bc537b782e23ae7669c4a919d94171529` with Node 24.15.0 and npm 11.12.1. Each extraction builds the canonical package and runs `npm pack --ignore-scripts`; the two Apple archives and the two `grph-shared` archives must compare byte-identically before either artifact enters `vendor`.
-
-[`tests/vendor-archives.test.ts`](../tests/vendor-archives.test.ts) parses every tar member name, scans every raw member payload, rejects the retired and intermediate identities plus product-prefixed legacy constants, and binds each archive byte-for-byte to its npm lock integrity.
-
-## Pending protected-source projection
-
-The physical SwiftPM provider URL remains `https://github.com/huijoohwee/knowgrph.git`, and SwiftPM therefore retains the derived package identity `knowgrph`. Those two immutable provider carriers do not define the product identity. `native/Package.swift`, the generated `native/Package.resolved`, source imports, product references, component symbols, browser package, and both vendored archives bind the same protected AgenticGraph revision and canonical `AgenticGraph*` product surface.
+Graph's packer projects the Game OS entry points and spatial review separately. The original IndexedDB database retains the version 1 wire format across browser rollback. GameXR selects it through the Graph storage adapter. The SwiftPM provider URL remains `https://github.com/huijoohwee/knowgrph.git`. Protected source admission and native qualification govern adoption.
 
 ## Ownership boundary
 
@@ -44,7 +39,7 @@ firmware project; the fixture does not change AgenticGraph's shared game ownersh
 
 ### Shared dependency update
 
-Admit a new protected AgenticGraph revision first, regenerate both npm-compatible tarballs twice from that exact revision, verify byte identity and digests, update both npm and SwiftPM pins together, regenerate `native/Package.resolved`, then run `npm run check`, `npm run check:apex`, and `npm run native:check`. Do not float either dependency or add compatibility aliases.
+Admit the protected Graph revision first. Build and pack the Apple workspace. Run Graph's `grph-shared/scripts/pack-spatial-review.mjs` with the output directory for spatial review and again with `--game-os` for the saved-world runtime. Repeat from a second clean extraction. Compare all three archives, update npm and SwiftPM together, regenerate `native/Package.resolved`, then run the browser, Apex and native gates.
 
 ## Saved scene review policy — reference implementation
 
@@ -54,15 +49,4 @@ Admit a new protected AgenticGraph revision first, regenerate both npm-compatibl
 projects only the compiled module, declaration and manifest. This is the same pure policy that
 Graph imports, with no Canvas runtime, renderer, dependency, network request or downstream fork.
 
-Protected source revision: `14f993caba1a3ee1e3edb8b435d240c34c34339c` (Graph PR #1309). Source-byte SHA-256:
-`9790bdedde321b3f2bb7cb46fd8bcdebf5b22e3516491d7debc9ef4fc690cafc`.
-Archive SHA-256: `167c71cc54a60848cc649db6f7f5d59eb902adbb63cbbfc98b880a1d61a20c99`.
-Two clean source-bound builds compared byte-identically with Node 24.15.0 and npm 11.12.1; the package manifest records the
-source revision and digest, while `tests/vendor-archives.test.ts` verifies archive membership,
-identity, source binding and lock integrity.
-
-This narrow package does not refresh either older immutable flight/Apple archive above. Those
-archives include unrelated persisted-world schemas; replacing them would broaden this change and
-invalidate native pin parity. Their two existing SHA-256 values, SwiftPM resolution, schema and
-flight fixtures remain unchanged. The whole-flight update procedure above applies when those
-packages change; the new pure policy has its own protected source and zero-dependency projection.
+The spatial policy manifest binds its exact owner source digest and the common revision above. The archive test checks package membership, identity and lock integrity.

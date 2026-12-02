@@ -9,8 +9,7 @@ import {
   type GameOsIndexedDbContinuityStore, type GameOsModeRegistry,
   type GameOsJsonValue,
   type GameOsOperationResult,
-  type GameOsOrder,
-  type GameOsWorldState,
+  type GameOsOrder, type GameOsWorldState,
 } from 'grph-shared/game-os/index'
 import type { WebMcpTool } from '../mcp/contracts.ts'
 import type { GameRuntime } from '../runtime/GameRuntime.ts'
@@ -58,13 +57,8 @@ function unitOption(unit: Readonly<GameOsWorldState['units'][number]>): HTMLOpti
   return node
 }
 
-function isQueuedEmbeddedToolConflict(error: GameOsError): boolean {
-  return error.code === 'order-invalid'
-    && error.details.pendingOrderSource === 'embedded-tool'
-}
-
 export function shouldDetachPersistentStrategySession(error: unknown, activeWorldId?: string): error is GameOsError {
-  if (!(error instanceof GameOsError) || isQueuedEmbeddedToolConflict(error)) return false
+  if (!(error instanceof GameOsError)) return false
   if (error.code === 'surface_unavailable') {
     return Object.hasOwn(error.details, 'reason') || Object.hasOwn(error.details, 'failures')
   }
@@ -191,7 +185,9 @@ export class PersistentStrategyController {
   }
 
   static async create(runtime: GameRuntime, registry: GameOsModeRegistry): Promise<PersistentStrategyController> {
-    const store = await openGameOsIndexedDbContinuityStore()
+    // Existing worlds use the original database. Keep the same wire format across pin changes.
+    const storage = { indexedDB: globalThis.indexedDB, legacyStorage: true }
+    const store = await openGameOsIndexedDbContinuityStore(storage)
     try {
       return new PersistentStrategyController(runtime, store, registry)
     } catch (error) {

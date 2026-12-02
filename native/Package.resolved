@@ -1,12 +1,12 @@
 {
-  "originHash" : "2c796305e82933f1dacea3114f5ada6ba61ff170d92eee21078dbd4c47d9d852",
+  "originHash" : "76b002ab7ad24ab60399c6b0ca88ce15580862c7f521fc94a1b2e2ab484de7e4",
   "pins" : [
     {
       "identity" : "knowgrph",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/huijoohwee/knowgrph.git",
       "state" : {
-        "revision" : "19f9da8bc537b782e23ae7669c4a919d94171529"
+        "revision" : "541cc3d9efe53b92097c1984c2f41f6cc31868c7"
       }
     }
   ],

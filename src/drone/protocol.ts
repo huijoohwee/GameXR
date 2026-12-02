@@ -1,4 +1,4 @@
-import { clampSpatialInputAxis } from '@agenticgraph/apple-spatial-input/filter'
+import { clampSpatialInputAxis } from '@agentic-graph/apple-spatial-input/filter'
 
 /** Host bench contract. This is not a flight-qualified aircraft profile. */
 export const BENCH = Object.freeze({

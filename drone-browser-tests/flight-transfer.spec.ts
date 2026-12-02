@@ -39,7 +39,7 @@ test('paste and phone link open the same review without connecting; invalid repl
 
 test('one-shot browser handoff ignores foreign messages and replay, imports for review only', async ({ page, context, baseURL }) => {
   const channel = 'a'.repeat(32), origin = 'http://graph.example.test'
-  const destination = `${baseURL}/gamexr/?drone=1#flightChannel=${channel}&flightOrigin=${encodeURIComponent(origin)}`
+  const destination = `${baseURL}/gamexr/games/spatial-flight-lab/?drone=1#flightChannel=${channel}&flightOrigin=${encodeURIComponent(origin)}`
   await context.route(origin + '/send', route => route.fulfill({ contentType: 'text/html', body: `<!doctype html><button id="open">Open</button><button id="send">Send</button><p id="reply"></p><script>
     let target; const data = ${JSON.stringify({ protocol: 'agentic-drone-flight-handoff/v1', channel, kind: 'path', text: path })};
     document.querySelector('#open').onclick = () => target = window.open(${JSON.stringify(destination)}, '_blank');

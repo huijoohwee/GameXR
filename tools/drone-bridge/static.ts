@@ -18,7 +18,9 @@ export function staticHandler(root: string, origin: () => string, base = '/gamex
       const pathname = decodeURIComponent(new URL(request.url!, origin()).pathname)
       if (pathname === '/') { response.writeHead(302, { Location: base }).end(); return }
       if (!pathname.startsWith(base)) { response.writeHead(404).end(); return }
-      const relative = pathname.slice(base.length) || 'index.html'
+      let relative = pathname.slice(base.length)
+      if (!relative || relative.endsWith('/')) relative += 'index.html'
+      else if (!path.extname(relative)) relative += '/index.html'
       const filename = await realpath(path.resolve(root, relative))
       if (!filename.startsWith(root + path.sep) || !mime[path.extname(filename)]) { response.writeHead(403).end(); return }
       const data = await readFile(filename)

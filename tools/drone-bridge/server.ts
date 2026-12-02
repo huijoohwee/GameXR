@@ -195,5 +195,5 @@ export async function startDroneBridge(options: { root: string; port?: number; t
       })
     })
   } catch (error) { await close(); throw error }
-  return { origin, close, receiverPid: child.pid, receiverPort, pairingUrl: gateway ? `${origin}/gamexr/#pair=${gateway.pairing}` : undefined }
+  return { origin, close, receiverPid: child.pid, receiverPort, pairingUrl: gateway ? `${origin}/gamexr/games/spatial-flight-lab/#pair=${gateway.pairing}` : undefined }
 }

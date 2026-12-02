@@ -19,7 +19,7 @@ test('phone camera is opt-in, local, race-safe and layered with honest IMU prove
       return stream
     } } })
   })
-  await page.goto('/gamexr/?diagnostics=1')
+  await page.goto('/gamexr/games/spatial-flight-lab/?diagnostics=1')
   const panel = page.getByRole('dialog', { name: 'USB diagnostics' })
   await expect(panel).toBeVisible()
   expect(await page.evaluate(() => window.cameraFixture.calls)).toBe(0)

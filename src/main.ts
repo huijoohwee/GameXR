@@ -8,9 +8,9 @@ import { GameRuntime } from './runtime/GameRuntime.ts'
 import { LocalDatabase } from './storage/LocalDatabase.ts'
 import { AppController } from './ui/AppController.ts'
 import { PersistentStrategyController } from './ui/PersistentStrategyController.ts'
+import { registerOfflineShell } from './offline-shell.ts'
 import { createGameXrPageHideCleanup, renderShell } from './ui/shell.ts'
 
-const SERVICE_WORKER_READY_TIMEOUT_MILLISECONDS = 15_000
 const PERSISTENT_STRATEGY_ENABLED = import.meta.env.VITE_GAME_XR_PERSISTENT_STRATEGY_ENABLED !== '0'
 export const GAME_XR_FLIGHT_MODE_IDENTITY = 'gamexr-flight' as const
 export const GAME_XR_FLIGHT_WORLD_SCHEMA = 'gamexr.flight-runtime/v1' as const
@@ -31,43 +31,6 @@ async function loadInitialManifest(database: LocalDatabase): Promise<{ manifest:
   const manifest = getDefaultSceneManifest()
   await database.saveScene(manifest)
   return { manifest }
-}
-
-async function registerOfflineShell(): Promise<void> {
-  const output = document.getElementById('offline-status')
-  const updateConnectivity = () => {
-    if (!output) return
-    output.textContent = navigator.onLine ? 'Online · local runtime' : 'Offline · local runtime'
-  }
-  window.addEventListener('online', updateConnectivity)
-  window.addEventListener('offline', updateConnectivity)
-  updateConnectivity()
-
-  if (!__GAME_XR_SERVICE_WORKER_ENABLED__) {
-    if (import.meta.env.PROD && output) output.textContent = 'Online · local runtime · Apex cache disabled'
-    return
-  }
-  if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return
-  try {
-    await navigator.serviceWorker.register(`${__GAME_XR_BASE_PATH__}sw.js`, { scope: __GAME_XR_BASE_PATH__ })
-    let timeout = 0
-    try {
-      await Promise.race([
-        navigator.serviceWorker.ready,
-        new Promise<never>((_, reject) => {
-          timeout = window.setTimeout(
-            () => reject(new Error('The verified offline cache did not become ready in time.')),
-            SERVICE_WORKER_READY_TIMEOUT_MILLISECONDS,
-          )
-        }),
-      ])
-    } finally {
-      window.clearTimeout(timeout)
-    }
-    if (output) output.textContent = 'Offline shell ready'
-  } catch (error) {
-    if (output) output.textContent = error instanceof Error ? `Offline shell blocked: ${error.message}` : 'Offline shell blocked'
-  }
 }
 
 async function boot(): Promise<void> {

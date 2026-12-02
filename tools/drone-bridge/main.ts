@@ -21,7 +21,7 @@ if (tlsFlags) {
 }
 const graphCanvasRoot = args.get('graph-canvas-root') ?? process.env.GAME_XR_GRAPH_CANVAS_ROOT
 const bridge = await startDroneBridge({ root: path.resolve(import.meta.dirname, '../../dist/gamexr'), port, tls, graphCanvasRoot })
-console.log(`GameXR drone bench: ${bridge.origin}/gamexr/`)
+console.log(`GameXR drone bench: ${bridge.origin}/gamexr/games/spatial-flight-lab/`)
 if (bridge.pairingUrl) console.log(`Private one-use phone pairing link (15 minutes): ${bridge.pairingUrl}`)
 console.log('SIMULATED RECEIVER · loopback UDP · no physical device or motor outputs')
 const close = () => { void bridge.close().then(() => process.exit(0)) }

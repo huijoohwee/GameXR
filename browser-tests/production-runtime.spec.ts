@@ -69,7 +69,7 @@ test('release manifest binds every served artifact byte', async ({ page, request
 })
 
 test('WebMCP reports the AgenticGraph-resolved chase camera while flight controls move it', async ({ page }) => {
-  await page.goto('/gamexr/')
+  await page.goto('/gamexr/games/spatial-flight-lab/')
   await expect(page.locator('#app')).toHaveAttribute('aria-busy', 'false')
 
   const initial = await page.evaluate(() => window.gameXR.inspect().runtime)

@@ -98,7 +98,7 @@ async function stopDisposablePreview(child: ChildProcess): Promise<void> {
 test('mobile WebKit renders the configurable local flight surface without overflow', async ({ page }) => {
   const pageErrors: string[] = []
   page.on('pageerror', error => pageErrors.push(error.message))
-  await page.goto('/gamexr/')
+  await page.goto('/gamexr/games/spatial-flight-lab/')
 
   await expect(page.locator('#app')).toHaveAttribute('aria-busy', 'false')
   await expect(page.locator('#game-canvas')).toBeVisible()
@@ -110,7 +110,7 @@ test('mobile WebKit renders the configurable local flight surface without overfl
 
 test('mobile WebKit keeps denied sensor permission recoverable', async ({ page }) => {
   await installMotionHarness(page, 'denied')
-  await page.goto('/gamexr/')
+  await page.goto('/gamexr/games/spatial-flight-lab/')
   await page.locator('#launch-flight').click()
   await expect(page.locator('#launch-card')).toBeHidden()
   await page.locator('#motion-control').click()
@@ -122,7 +122,7 @@ test('mobile WebKit keeps denied sensor permission recoverable', async ({ page }
 
 test('mobile WebKit calibrates, recenters, and recalibrates after rotation', async ({ page }) => {
   await installMotionHarness(page, 'granted')
-  await page.goto('/gamexr/')
+  await page.goto('/gamexr/games/spatial-flight-lab/')
   await page.locator('#launch-flight').click()
   await expect(page.locator('#launch-card')).toBeHidden()
   await page.locator('#motion-control').click()
@@ -148,7 +148,7 @@ test('mobile WebKit calibrates, recenters, and recalibrates after rotation', asy
 
 test('mobile WebKit device orientation moves flight and the shared chase-camera projection', async ({ page }) => {
   await installMotionHarness(page, 'granted')
-  await page.goto('/gamexr/')
+  await page.goto('/gamexr/games/spatial-flight-lab/')
   await page.locator('#launch-flight').click()
   await page.locator('#motion-control').click()
   await dispatchOrientation(page, 10, 2)
@@ -173,7 +173,8 @@ test('mobile WebKit device orientation moves flight and the shared chase-camera 
 test('installed mobile WebKit service worker boots reload and fresh navigation offline', async ({ page, context }) => {
   test.skip(Boolean(process.env.GAME_XR_E2E_URL), 'The origin-outage harness is a local WebKit proof.')
   const preview = await startDisposablePreview()
-  await page.goto(preview.url)
+  const flightUrl = `${preview.url}games/spatial-flight-lab/`
+  await page.goto(flightUrl)
   await expect(page.locator('#offline-status')).toHaveText('Offline shell ready')
   await page.evaluate(() => navigator.serviceWorker.ready)
   await expect.poll(() => page.evaluate(async () => (await caches.keys()).some(name => name.startsWith('gamexr-shell-')))).toBe(true)
@@ -186,7 +187,7 @@ test('installed mobile WebKit service worker boots reload and fresh navigation o
   try {
     const cached = await page.evaluate(async ({ scriptPath }) => {
       const [shell, script] = await Promise.all([
-        caches.match(new URL('/gamexr/index.html', document.URL)),
+        caches.match(new URL('/gamexr/games/spatial-flight-lab/index.html', document.URL)),
         caches.match(new URL(scriptPath, document.URL)),
       ])
       return {
@@ -197,7 +198,7 @@ test('installed mobile WebKit service worker boots reload and fresh navigation o
       }
     }, { scriptPath: scriptPath! })
     expect(cached.shellStatus).toBe(200)
-    expect(cached.shellText).toContain('<title>GameXR — Spatial flight, under your control</title>')
+    expect(cached.shellText).toContain('<title>Spatial Flight Lab</title>')
     expect(cached.scriptStatus).toBe(200)
     expect(cached.scriptText.length).toBeGreaterThan(50_000)
 
@@ -208,7 +209,7 @@ test('installed mobile WebKit service worker boots reload and fresh navigation o
 
     const freshPage = await context.newPage()
     try {
-      await freshPage.goto(preview.url, { waitUntil: 'domcontentloaded' })
+      await freshPage.goto(flightUrl, { waitUntil: 'domcontentloaded' })
       await expect(freshPage.locator('#app')).toHaveAttribute('aria-busy', 'false')
       await expect(freshPage.locator('#game-canvas')).toBeVisible()
     } finally {

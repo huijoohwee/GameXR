@@ -5,7 +5,7 @@ import { resolve, sep, extname } from 'node:path'
 import { expect, test, type Page } from '@playwright/test'
 
 async function open(page: Page) {
-  await page.goto('/gamexr/')
+  await page.goto('/gamexr/games/spatial-flight-lab/')
   await expect(page.locator('html')).toHaveAttribute('data-gamexr-runtime', 'idle')
 }
 async function review(page: Page, scale?: string) {
@@ -148,7 +148,7 @@ test('installed offline cold reload supports local review, cancellation, persist
   server.listen(0, '127.0.0.1'); await once(server, 'listening')
   const address = server.address()
   if (!address || typeof address === 'string') throw new Error('Missing disposable origin')
-  const url = `http://127.0.0.1:${address.port}/gamexr/`
+  const url = `http://127.0.0.1:${address.port}/gamexr/games/spatial-flight-lab/`
   const stop = async () => { if (server.listening) { server.closeAllConnections(); await new Promise<void>((done, reject) => server.close(error => error ? reject(error) : done())) } }
   try {
     await page.goto(url)

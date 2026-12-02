@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises'
 
 test('mobile diagnostics keeps replay distinct, rejects calibration and clears stopped values', async ({ page }) => {
   const errors: string[] = []; page.on('pageerror', error => errors.push(error.message))
-  await page.goto('/gamexr/?diagnostics=1')
+  await page.goto('/gamexr/games/spatial-flight-lab/?diagnostics=1')
   const panel = page.getByRole('dialog', { name: 'USB diagnostics' })
   await expect(panel).toBeVisible()
   await expect(panel.getByText('RECORDED REPLAY', { exact: true })).toBeVisible()

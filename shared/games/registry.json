@@ -3,6 +3,17 @@
   "basePath": "/gamexr/games/",
   "entries": [
     {
+      "slug": "spatial-flight-lab",
+      "title": "Spatial Flight Lab",
+      "kind": "runtime",
+      "canonicalRoute": "/gamexr/games/spatial-flight-lab/",
+      "aliases": [
+        "/gamexr/flight/"
+      ],
+      "sourceRoot": "games/spatial-flight-lab",
+      "summary": "Local flight, scene tuning, and offline play."
+    },
+    {
       "slug": "huhou",
       "title": "Huhou",
       "kind": "static",
@@ -10,7 +21,8 @@
       "aliases": [
         "/gamexr/huhou/"
       ],
-      "sourceRoot": "public/games/huhou"
+      "sourceRoot": "public/games/huhou",
+      "summary": "The Amber Howl, a static bestiary."
     }
   ]
 }

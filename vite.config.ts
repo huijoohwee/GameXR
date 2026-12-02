@@ -4,6 +4,14 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 const GAME_BASE_PATH = '/gamexr/'
+const FLIGHT_ENTRY = 'games/spatial-flight-lab/index.html'
+const DIRECTORY_ALIASES: Record<string, string> = {
+  '/gamexr/flight': '/gamexr/games/spatial-flight-lab/',
+  '/gamexr/flight/': '/gamexr/games/spatial-flight-lab/',
+  '/gamexr/huhou': '/gamexr/games/huhou/',
+  '/gamexr/huhou/': '/gamexr/games/huhou/',
+  '/gamexr/games/spatial-flight-lab': '/gamexr/games/spatial-flight-lab/',
+}
 const SERVICE_WORKER_BUILD_DIGEST_PLACEHOLDER = '__GAME_XR_PRECACHE_BUILD_DIGEST__'
 const PRECACHE_STATIC_FILES = [
   ['manifest.webmanifest', 'manifest'],
@@ -34,10 +42,49 @@ export default defineConfig(({ mode }) => {
   const apex = mode === 'apex' || environment.VITE_APEX_ROOT_ALIAS === '1'
   const base = apex ? '/' : environment.VITE_BASE_PATH || GAME_BASE_PATH
   const serviceWorkerEnabled = base !== '/'
+  const input: Record<string, string> = apex
+    ? { index: resolve(import.meta.dirname, FLIGHT_ENTRY) }
+    : {
+        directory: resolve(import.meta.dirname, 'index.html'),
+        spatialFlightLab: resolve(import.meta.dirname, FLIGHT_ENTRY),
+      }
 
   return {
     base,
     plugins: [
+      {
+        name: 'gamexr-directory-aliases',
+        configureServer(server) {
+          server.middlewares.use((request, response, next) => {
+            const path = request.url?.split('?')[0] ?? ''
+            const target = DIRECTORY_ALIASES[path]
+            if (!target) {
+              next()
+              return
+            }
+            response.statusCode = 301
+            response.setHeader('Location', target)
+            response.end()
+          })
+        },
+      },
+      {
+        name: 'gamexr-apex-flight-index',
+        apply: 'build',
+        enforce: 'post',
+        generateBundle(_options, bundle) {
+          if (!apex) return
+          const flight = Object.values(bundle).find((item) =>
+            item.type === 'asset' && item.fileName.endsWith('spatial-flight-lab/index.html'))
+          if (flight && flight.type === 'asset') {
+            flight.fileName = 'index.html'
+            return
+          }
+          if (!bundle['index.html']) {
+            throw new Error(`Apex build is missing the Spatial Flight Lab entry. Found: ${Object.keys(bundle).join(', ')}`)
+          }
+        },
+      },
       {
         name: 'gamexr-shared-contracts',
         generateBundle() {
@@ -73,7 +120,7 @@ export default defineConfig(({ mode }) => {
             }
 
             for (const output of Object.values(bundle)) {
-              if (output.fileName === 'index.html') {
+              if (output.type === 'asset' && output.fileName.endsWith('.html')) {
                 addEntry(output.fileName, 'document')
                 continue
               }
@@ -131,6 +178,7 @@ export default defineConfig(({ mode }) => {
       reportCompressedSize: true,
       chunkSizeWarningLimit: 500,
       rolldownOptions: {
+        input,
         output: {
           manualChunks(moduleId) {
             if (moduleId.includes('/node_modules/three/src/renderers/')) return 'three-renderer'

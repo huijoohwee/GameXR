@@ -151,5 +151,5 @@ export async function startDiagnosticsBridge(options: { root: string; port?: num
       })
     })
   } catch (error) { await close(); throw error }
-  return { origin, close, pairingUrl: gateway ? `${origin}/gamexr/?diagnostics=1#pair=${gateway.pairing}` : null }
+  return { origin, close, pairingUrl: gateway ? `${origin}/gamexr/games/spatial-flight-lab/?diagnostics=1#pair=${gateway.pairing}` : null }
 }

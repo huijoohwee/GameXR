@@ -1,6 +1,6 @@
 # GameXR
 
-GameXR is a browser-local configurable spatial flight runtime.
+GameXR is a directory of local games. Spatial Flight Lab, at /gamexr/games/spatial-flight-lab/, is the browser-local spatial flight runtime. Huhou remains at /gamexr/games/huhou/.
 
 Browser WebMCP tools:
 - gamexr.inspect_runtime: read-only local manifest, flight/performance telemetry, chase-camera pose/FOV, animation, and zero-spend evidence.

@@ -25,7 +25,7 @@ if (tlsFlags) {
   tls = { host: args.get('listen')!, cert: await readFile(path.resolve(args.get('tls-cert')!)), key: await readFile(keyPath) }
 }
 const bridge = await startDiagnosticsBridge({ tls, root: path.resolve(import.meta.dirname, '../../dist/gamexr'), port, input })
-console.log(`GameXR diagnostics: ${bridge.origin}/gamexr/?diagnostics=1`)
+console.log(`GameXR diagnostics: ${bridge.origin}/gamexr/games/spatial-flight-lab/?diagnostics=1`)
 if (bridge.pairingUrl) console.log(`Private one-use phone pairing link (15 minutes): ${bridge.pairingUrl}`)
 console.log(`${input.kind === 'usb' ? 'USB observation' : 'Recorded replay'} · read-only · start a bounded session in the dashboard`)
 const close = () => { void bridge.close().then(() => process.exit(0)) }

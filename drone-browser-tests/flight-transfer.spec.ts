@@ -6,7 +6,7 @@ const path = JSON.stringify({ schema: 'agentic-drone-flight-path/v2', sourceUrl:
   samples: Array.from({ length: 121 }, (_, i) => [i, 0, 0, 0, Math.min(i, 120 - i) / 60]) })
 
 test('paste and phone link open the same review without connecting; invalid replacement clears the old path', async ({ page, context }) => {
-  await page.goto('/gamexr/?drone=1')
+  await page.goto('/gamexr/games/spatial-flight-lab/?drone=1')
   await page.getByText('Paste flight path', { exact: true }).click()
   await page.getByLabel('Flight path JSON', { exact: true }).fill(path)
   await page.getByRole('button', { name: 'Review pasted path' }).click()
@@ -22,7 +22,7 @@ test('paste and phone link open the same review without connecting; invalid repl
   const url = new URL(await page.getByLabel('Phone flight link', { exact: true }).inputValue())
   // Browser compression / review proof; TLS pairing itself is covered by the native gateway test.
   const phone = await context.newPage()
-  await phone.goto('/gamexr/' + url.search + url.hash)
+  await phone.goto('/gamexr/games/spatial-flight-lab/' + url.search + url.hash)
   await expect(phone.locator('[data-path-summary]')).toContainText('Ready for review · 2.0 s · 121 samples')
   expect(new URL(phone.url()).hash).toBe('#pair=' + pair)
   await expect(phone.getByRole('link', { name: /Open source in Graph/u })).toHaveAttribute('href', 'https://graph.test/?kgDoc=flight.py')

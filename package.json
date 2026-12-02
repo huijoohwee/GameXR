@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Local-first, mobile-first configurable spatial flight runtime.",
+  "description": "Local-first game directory. Spatial Flight Lab is its spatial flight runtime.",
   "scripts": {
     "drone:bench": "node tools/drone-bridge/main.ts",
     "test:drone-browser": "playwright test --config=playwright.drone.config.ts",

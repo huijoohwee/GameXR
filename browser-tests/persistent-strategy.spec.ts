@@ -92,7 +92,7 @@ test('persistent strategy world commits, arbitrates tabs, restores, and inspects
       scope.setGameOsTestNow = value => { now = value }
       Date.now = () => now
     })))
-    await Promise.all([page.goto('/gamexr/'), secondPage.goto('/gamexr/')])
+    await Promise.all([page.goto('/gamexr/games/spatial-flight-lab/'), secondPage.goto('/gamexr/games/spatial-flight-lab/')])
     await Promise.all([
       expect(page.locator('#app')).toHaveAttribute('aria-busy', 'false'),
       expect(secondPage.locator('#app')).toHaveAttribute('aria-busy', 'false'),

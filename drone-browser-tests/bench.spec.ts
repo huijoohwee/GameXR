@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 
 async function openBench(page: Page) {
-  await page.goto('/gamexr/')
+  await page.goto('/gamexr/games/spatial-flight-lab/')
   await page.getByRole('button', { name: 'Drone', exact: true }).click()
   await expect(page.getByRole('dialog', { name: 'Drone bench' })).toBeVisible()
   await page.getByRole('button', { name: 'Connect receiver' }).click()

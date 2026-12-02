@@ -1,7 +1,7 @@
 {
-  "name": "GameXR Spatial Flight",
+  "name": "GameXR",
   "short_name": "GameXR",
-  "description": "Local-first configurable spatial flight runtime.",
+  "description": "A directory of local games. Spatial Flight Lab is the spatial flight runtime.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

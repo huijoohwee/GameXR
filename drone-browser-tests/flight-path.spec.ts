@@ -8,7 +8,7 @@ const pathBytes = process.env.GRAPH_FLIGHT_PATH_FILE ? readFileSync(process.env.
 
 test('mobile imports reviewed Graph path and observes receiver-accepted takeoff and landing', async ({ page }) => {
   const errors: string[] = []; page.on('pageerror', error => errors.push(error.message))
-  await page.goto('/gamexr/'); await page.getByRole('button', { name: 'Drone', exact: true }).click()
+  await page.goto('/gamexr/games/spatial-flight-lab/'); await page.getByRole('button', { name: 'Drone', exact: true }).click()
   await page.getByLabel('Import Graph flight path').setInputFiles({ name: 'flight.json', mimeType: 'application/json', buffer: pathBytes })
   await expect(page.locator('[data-path-summary]')).toContainText('Ready for review')
   const imported = JSON.parse(pathBytes.toString())
@@ -41,7 +41,7 @@ test('mobile imports reviewed Graph path and observes receiver-accepted takeoff 
 })
 
 test('Stop and focus loss discard active path; malformed replacement cannot run', async ({ page }) => {
-  await page.goto('/gamexr/'); await page.getByRole('button', { name: 'Drone', exact: true }).click()
+  await page.goto('/gamexr/games/spatial-flight-lab/'); await page.getByRole('button', { name: 'Drone', exact: true }).click()
   await page.getByLabel('Import Graph flight path').setInputFiles({ name: 'flight.json', mimeType: 'application/json', buffer: pathBytes })
   await page.getByRole('button', { name: 'Connect receiver' }).click()
   for (const stop of ['button', 'blur']) {

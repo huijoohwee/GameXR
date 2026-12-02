@@ -47,6 +47,15 @@
 /gamexr/icons/*
   Cache-Control: public, no-store, no-cache, no-transform, must-revalidate, max-age=0
 
+/gamexr/games/spatial-flight-lab
+  Cache-Control: public, no-store, no-cache, no-transform, must-revalidate, max-age=0
+
+/gamexr/games/spatial-flight-lab/
+  Cache-Control: public, no-store, no-cache, no-transform, must-revalidate, max-age=0
+
+/gamexr/games/spatial-flight-lab/index.html
+  Cache-Control: public, no-store, no-cache, no-transform, must-revalidate, max-age=0
+
 /gamexr/games/huhou
   Cache-Control: public, no-store, no-cache, no-transform, must-revalidate, max-age=0
 

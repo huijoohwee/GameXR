@@ -4,7 +4,10 @@ export function splitCockpitModes(entries, extensionPaths) {
   const scripts = extensionPaths.filter(p => p.endsWith('.js'));
   const styles = extensionPaths.filter(p => p.endsWith('.css'));
   if (scripts.length !== 1 || styles.length !== 1) throw new Error('Unexpected drone entry outputs');
-  const game = entries.get('index.html').toString();
+  const gameKey = entries.has('games/spatial-flight-lab/index.html')
+    ? 'games/spatial-flight-lab/index.html' : 'index.html';
+  const game = entries.get(gameKey)?.toString();
+  if (!game) throw new Error('Spatial Flight Lab entry is missing');
   entries.set('game.webmanifest', entries.get('manifest.webmanifest'));
   entries.set('game.html', Buffer.from(game.replace('./manifest.webmanifest', './game.webmanifest')
     .replace('</body>', '<a href="/gamexr/" style="position:fixed;left:12px;bottom:24px;z-index:90;padding:10px 14px;border-radius:10px;background:#123c43;color:#e3f4ff;text-decoration:none;font:13px system-ui">Wi-Fi Drone</a></body>')));

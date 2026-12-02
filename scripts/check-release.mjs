@@ -94,15 +94,23 @@ if (serviceWorkerRegistrationFound !== (basePath !== '/')) {
   fail('compiled service-worker registration does not match the build base path')
 }
 
-const initialScripts = [...index.matchAll(/(?:src|href)="([^"]+\.js)"/gu)].map((match) => match[1])
-let initialCompressedBytes = 0
-for (const urlPath of initialScripts) {
-  const relativePath = urlPath.startsWith(basePath) ? urlPath.slice(basePath.length) : urlPath.replace(/^\//u, '')
-  initialCompressedBytes += gzipSync(await readFile(resolve(root, relativePath))).byteLength
+async function assertInitialScriptBudget(documentPath, label) {
+  const html = await readFile(resolve(root, documentPath), 'utf8')
+  const initialScripts = [...html.matchAll(/(?:src|href)="([^"]+\.js)"/gu)].map((match) => match[1])
+  let initialCompressedBytes = 0
+  for (const urlPath of initialScripts) {
+    const relativePath = urlPath.startsWith(basePath) ? urlPath.slice(basePath.length) : urlPath.replace(/^\//u, '')
+    initialCompressedBytes += gzipSync(await readFile(resolve(root, relativePath))).byteLength
+  }
+  if (initialCompressedBytes > 220_000) {
+    fail(`${label} initial JavaScript exceeds the 220 kB gzip ceiling (${initialCompressedBytes} bytes)`)
+  }
+  return initialCompressedBytes
 }
-if (initialCompressedBytes > 220_000) {
-  fail(`initial JavaScript exceeds the 220 kB gzip ceiling (${initialCompressedBytes} bytes)`)
-}
+const flightEntry = 'games/spatial-flight-lab/index.html'
+const hasFlightEntry = fileSet.has(flightEntry)
+const indexBudget = await assertInitialScriptBudget('index.html', hasFlightEntry ? 'directory' : 'Spatial Flight Lab')
+const flightBudget = hasFlightEntry ? await assertInitialScriptBudget(flightEntry, 'Spatial Flight Lab') : null
 
 const precache = JSON.parse(await readFile(resolve(root, 'precache-manifest.json'), 'utf8'))
 if (precache.schema !== 'gamexr-precache/v1' || !Array.isArray(precache.entries)) {
@@ -305,4 +313,4 @@ if (!Array.isArray(releaseManifest.artifacts)) {
 }
 
 if (failureCount > 0) process.exitCode = 1
-else process.stdout.write(`release check passed: ${files.length} files, ${initialCompressedBytes} initial gzip bytes\n`)
+else process.stdout.write(`release check passed: ${files.length} files, ${indexBudget} index gzip bytes${flightBudget === null ? '' : `, ${flightBudget} Spatial Flight Lab gzip bytes`}\n`)

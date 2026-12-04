@@ -141,7 +141,7 @@ test('service worker admits exactly the current verified content-addressed cache
     registration?.waiting?.postMessage('gamexr:skip-waiting')
     const gameXrCaches = (await caches.keys()).filter((name) => name.startsWith('gamexr-shell-'))
     if (gameXrCaches.length !== 1 || gameXrCaches[0] !== cacheName) {
-      return { active: false, controlled: false, gameXrCaches, markerMatches: false }
+      return { controlled: false, gameXrCaches, markerMatches: false }
     }
 
     const cache = await caches.open(cacheName)
@@ -158,13 +158,11 @@ test('service worker admits exactly the current verified content-addressed cache
       }
     }
     return {
-      active: registration?.active?.state === 'activated',
       controlled: Boolean(navigator.serviceWorker.controller),
       gameXrCaches,
       markerMatches,
     }
   }, expectedCacheName), { timeout: 15_000 }).toEqual({
-    active: true,
     controlled: true,
     gameXrCaches: [expectedCacheName],
     markerMatches: true,

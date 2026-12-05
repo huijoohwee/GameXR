@@ -8,6 +8,7 @@
     "vite.config.ts",
     "playwright.config.ts",
     "playwright.drone.config.ts",
+    "playwright.spatial.config.ts",
     ".github/"
   ],
   "always": [
@@ -17,7 +18,8 @@
   "fallback": [
     "evaluators",
     "candidate",
-    "behavior"
+    "behavior",
+    "spatial"
   ],
   "checks": [
     {
@@ -67,6 +69,26 @@
         "scripts/",
         "tests/",
         "browser-tests/"
+      ],
+      "requires": [],
+      "reuse": "never",
+      "timeoutMs": 900000
+    },
+    {
+      "id": "spatial",
+      "command": [
+        "npm",
+        "run",
+        "test:spatial"
+      ],
+      "inputs": [
+        "src/runtime/SpatialReview.ts",
+        "src/ui/SpatialReviewPanel.ts",
+        "src/storage/LocalDatabase.ts",
+        "src/mcp/",
+        "vendor/agentic-graph-spatial-review-0.1.0.tgz",
+        "browser-tests/spatial-review.spec.ts",
+        "playwright.spatial.config.ts"
       ],
       "requires": [],
       "reuse": "never",

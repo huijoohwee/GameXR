@@ -17,9 +17,9 @@
   ],
   "fallback": [
     "evaluators",
-    "candidate",
     "behavior",
-    "spatial"
+    "spatial",
+    "candidate"
   ],
   "checks": [
     {
@@ -35,25 +35,6 @@
       "requires": [],
       "reuse": "never",
       "timeoutMs": 120000
-    },
-    {
-      "id": "candidate",
-      "command": [
-        "npm",
-        "run",
-        "check:candidate"
-      ],
-      "inputs": [
-        "src/",
-        "shared/",
-        "vendor/",
-        "public/",
-        "scripts/",
-        "index.html"
-      ],
-      "requires": [],
-      "reuse": "never",
-      "timeoutMs": 900000
     },
     {
       "id": "behavior",
@@ -77,9 +58,10 @@
     {
       "id": "spatial",
       "command": [
-        "npm",
-        "run",
-        "test:spatial"
+        "node",
+        "--input-type=module",
+        "-e",
+        "import { execFileSync } from 'node:child_process'; execFileSync(process.platform === 'win32' ? 'npm.cmd' : 'npm', ['run', 'test:spatial'], { stdio: 'inherit' }); execFileSync(process.execPath, ['scripts/prepare-release.mjs'], { stdio: 'inherit' }); execFileSync(process.execPath, ['scripts/check-release.mjs'], { stdio: 'inherit' });"
       ],
       "inputs": [
         "src/runtime/SpatialReview.ts",
@@ -89,6 +71,25 @@
         "vendor/agentic-graph-spatial-review-0.1.0.tgz",
         "browser-tests/spatial-review.spec.ts",
         "playwright.spatial.config.ts"
+      ],
+      "requires": [],
+      "reuse": "never",
+      "timeoutMs": 900000
+    },
+    {
+      "id": "candidate",
+      "command": [
+        "npm",
+        "run",
+        "check:candidate"
+      ],
+      "inputs": [
+        "src/",
+        "shared/",
+        "vendor/",
+        "public/",
+        "scripts/",
+        "index.html"
       ],
       "requires": [],
       "reuse": "never",

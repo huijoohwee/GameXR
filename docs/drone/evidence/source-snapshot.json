@@ -19,7 +19,7 @@
   "verifier_sha256": "6a994266aa40ba43ca25ef95d5cd8122f314e0a90d6396a199f6bd332b1fb1f6",
   "files": {
     ".agentic-os.json": "be574a149bec0f7a9f8e0f1ce1a09676090cb88af8e3adaf850129d6c297b3db",
-    ".github/workflows/integration.yml": "eacbca2550e9121c3bdd0c58ca92a4ccbdf6323f8c01d27c9fbaa322cb67fd24",
+    ".github/workflows/integration.yml": "3226de636833f6c8aa47bcc282424507fdf21fc771b2ac386d480a8941d86538",
     ".gitignore": "b0837f1aab499996910a1e156818a550430c3bfb794fe624162b20812db6eb57",
     "LICENSE": "f7335e73f1f103f1e05622cd5134d42fe1527e6a84acefcbdf09aaee9bdcc78f",
     "README.md": "fe5cbeb040f767fb84146e51a31f79e47737ed2ce6a505ef03970a496613009e",

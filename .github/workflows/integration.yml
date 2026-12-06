@@ -35,14 +35,16 @@ jobs:
           baseline: e0e668779cb12d412c7004386d6b1dc3a33b39af
       - name: Install locked dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund
-      - name: Install WebKit runtime
-        run: npx playwright install webkit
+      - name: Install Chromium and WebKit runtimes
+        run: npx playwright install chromium webkit
       - name: Verify mobile Safari-compatible runtime
         run: npm run test:webkit
       - name: Verify drone bench browser and transport
         run: npm run test:drone-browser
       - name: Verify phone-browser diagnostics
         run: npm run test:diagnostics-browser
+      - name: Verify spatial scene review and conditional persistence
+        run: npm run test:spatial
       - name: Verify drone plan provenance
         run: python3 docs/drone/evidence/check.py
       - name: Verify browser and release contracts

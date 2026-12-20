@@ -34,7 +34,7 @@
     "status": "agentic-os status",
     "reap": "agentic-os reap",
     "end": "agentic-os release-common complete-adlc --apply",
-    "release:common": "node ./scripts/release-common.mjs",
+    "release:common": "agentic-os release-common",
     "completion:status": "agentic-os completion status",
     "completion:scaffold": "node node_modules/agentic-os/bin/agentic-os-completion-scaffold.mjs",
     "completion:plan": "node node_modules/agentic-os/bin/agentic-os-completion-close.mjs plan",
@@ -57,7 +57,7 @@
     "@types/node": "24.10.13",
     "@types/three": "0.185.4",
     "@types/ws": "8.18.1",
-    "agentic-os": "https://codeload.github.com/huijoohwee/agentic-os/tar.gz/b1c7ec9f31d66d5fe0514c49bdc82a7b179b675e",
+    "agentic-os": "https://codeload.github.com/huijoohwee/agentic-os/tar.gz/cd0adaafd042679d5e5e30a565f610ee263910a9",
     "typescript": "7.0.2",
     "vite": "8.2.1"
   },

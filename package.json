@@ -46,8 +46,8 @@
     "test:spatial": "playwright test --config=playwright.spatial.config.ts"
   },
   "dependencies": {
-    "@agentic-graph/spatial-review": "file:vendor/agentic-graph-spatial-review-0.1.0.tgz",
     "@agentic-graph/apple-spatial-input": "file:vendor/agentic-graph-apple-spatial-input-0.1.0.tgz",
+    "@agentic-graph/spatial-review": "file:vendor/agentic-graph-spatial-review-0.1.0.tgz",
     "grph-shared": "file:vendor/grph-shared-0.0.0.tgz",
     "three": "0.185.1",
     "ws": "8.21.3"
@@ -57,7 +57,7 @@
     "@types/node": "24.10.13",
     "@types/three": "0.185.4",
     "@types/ws": "8.18.1",
-    "agentic-os": "https://codeload.github.com/huijoohwee/agentic-os/tar.gz/cd0adaafd042679d5e5e30a565f610ee263910a9",
+    "agentic-os": "https://codeload.github.com/huijoohwee/agentic-os/tar.gz/006ef1476305e03cba43da40b110e3b77a58f95c",
     "typescript": "7.0.2",
     "vite": "8.2.1"
   },

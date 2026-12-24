@@ -57,7 +57,7 @@
     "@types/node": "24.10.13",
     "@types/three": "0.185.4",
     "@types/ws": "8.18.1",
-    "agentic-os": "https://codeload.github.com/huijoohwee/agentic-os/tar.gz/8080fd6dabc8337732f299851f793118060d625a",
+    "agentic-os": "https://codeload.github.com/huijoohwee/agentic-os/tar.gz/46b1b2b0ecba8ceaa4115d2c05292ba5e4137727",
     "typescript": "7.0.2",
     "vite": "8.2.1"
   },

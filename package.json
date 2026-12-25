@@ -43,7 +43,11 @@
     "queue:show": "agentic-os queue show",
     "drone:diagnostics": "node tools/drone-bridge/diagnostics-main.ts",
     "test:diagnostics-browser": "playwright test --config=playwright.diagnostics.config.ts",
-    "test:spatial": "playwright test --config=playwright.spatial.config.ts"
+    "test:spatial": "playwright test --config=playwright.spatial.config.ts",
+    "predev": "node node_modules/agentic-os/bin/installed-dependencies.mjs",
+    "predev:apex": "node node_modules/agentic-os/bin/installed-dependencies.mjs",
+    "prepreview": "node node_modules/agentic-os/bin/installed-dependencies.mjs",
+    "prepreview:apex": "node node_modules/agentic-os/bin/installed-dependencies.mjs"
   },
   "dependencies": {
     "@agentic-graph/apple-spatial-input": "file:vendor/agentic-graph-apple-spatial-input-0.1.0.tgz",
@@ -57,7 +61,7 @@
     "@types/node": "24.10.13",
     "@types/three": "0.185.4",
     "@types/ws": "8.18.1",
-    "agentic-os": "https://codeload.github.com/huijoohwee/agentic-os/tar.gz/a9e8cbc6f2488ac37422c22fc985928b0fceb506",
+    "agentic-os": "https://codeload.github.com/huijoohwee/agentic-os/tar.gz/02ba4c85d07ff95b30596e78322a7fef5851f216",
     "typescript": "7.0.2",
     "vite": "8.2.1"
   },

@@ -144,7 +144,7 @@ and the [pinned legacy receiver](https://github.com/espressif/esp-drone/blob/db0
 The [pinned upstream README](https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/README.md)
 documents its board/SDK baseline and limited support. This candidate includes no
 copied GPL flight implementation. New host code remains MIT; any future firmware
-reuse retains its upstream license. New dependencies are exact `ws@8.21.3` and
+reuse retains its upstream license. New dependencies are exact `ws@8.23.4` and
 `@types/ws@8.18.1`, both MIT, with lockfile integrity.
 
 CLion and the earlier paoloach/ESP32 IDE-plugin reference remain optional development

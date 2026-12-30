@@ -19,7 +19,7 @@
   "verifier_sha256": "6a994266aa40ba43ca25ef95d5cd8122f314e0a90d6396a199f6bd332b1fb1f6",
   "files": {
     ".agentic-os.json": "be574a149bec0f7a9f8e0f1ce1a09676090cb88af8e3adaf850129d6c297b3db",
-    ".github/workflows/integration.yml": "824a508237c90cb7d4f305c8509c62f2582c64ba6d83cbdfaf9ddc83d34ebf18",
+    ".github/workflows/integration.yml": "b93188708c3e243313909802a9d2154130c7e08cee07331ea8b777922079338f",
     ".gitignore": "b0837f1aab499996910a1e156818a550430c3bfb794fe624162b20812db6eb57",
     "LICENSE": "f7335e73f1f103f1e05622cd5134d42fe1527e6a84acefcbdf09aaee9bdcc78f",
     "README.md": "fe5cbeb040f767fb84146e51a31f79e47737ed2ce6a505ef03970a496613009e",
@@ -116,7 +116,7 @@
     "src/runtime/AudioEngine.ts": "ff87db225fe41287bd7777ffedd8b1a41c7faee942733faf5d9cf05ae61f5ff5",
     "src/runtime/DeviceOrientationController.ts": "aed638ded2084d42fea58fcaac98c3d5633f147d86a226c9bfabd7027fa1a647",
     "src/runtime/FlightSimulation.ts": "82eabc24a77fbb8a08abfaa946a45d738b323c6007fa62f1f3dadc672a8a4276",
-    "src/runtime/GameRuntime.ts": "efed70a70873ed3f7901fa6a9fa21b574c6f99b05e8f1cb5b677988c25bf192f",
+    "src/runtime/GameRuntime.ts": "24c4cc7f1d7b0a94de50320e87c4f45e4142aa9bc4d23817a4e84ede7c63dec8",
     "src/runtime/InputController.ts": "aea4a6d9e31fa87140822781115c338567439572bb56bad0f1bba0aa78f29c70",
     "src/runtime/PersistentStrategyProjection.ts": "d3ba83a90239997e83060d4f093e4b652302e86f0fd5419df817ba61457c567b",
     "src/runtime/SceneProjection.ts": "0447c60e41a5cdd5bb1187e02424aea8733aec4fb8d51d172a76f9d22939c641",

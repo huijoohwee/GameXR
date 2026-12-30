@@ -38,7 +38,8 @@ static inline int psa_hash_abort(psa_hash_operation_t *h){(void)h;return 0;}
 static inline int64_t esp_timer_get_time(void){return test_ms*1000;}
 static inline int httpd_req_get_hdr_value_str(httpd_req_t *r,const char *key,char *out,size_t cap){
     const char *value=!strcmp(key,"Content-Type")?r->content_type:!strcmp(key,"X-GXR-SHA256")?r->digest:!strcmp(key,"X-GXR-Bootloader")?r->bootstrap:r->partitions;
-    if(!value||strlen(value)>=cap)return -1;strcpy(out,value);return 0;
+    if(!value||strlen(value)>=cap)return -1;
+    strcpy(out,value);return 0;
 }
 static inline int httpd_req_recv(httpd_req_t *r,char *out,size_t n){if(r->received>=cutoff)return -1;if(n>cutoff-r->received)n=cutoff-r->received;memcpy(out,r->body+r->received,n);r->received+=n;return (int)n;}
 static inline int httpd_resp_send_err(httpd_req_t *r,int code,const char *msg){r->code=code;strcpy(r->response,msg);return 0;}

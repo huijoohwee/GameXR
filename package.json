@@ -54,7 +54,7 @@
     "@agentic-graph/spatial-review": "file:vendor/agentic-graph-spatial-review-0.1.0.tgz",
     "grph-shared": "file:vendor/grph-shared-0.0.0.tgz",
     "three": "0.185.1",
-    "ws": "8.21.3"
+    "ws": "8.23.4"
   },
   "devDependencies": {
     "@playwright/test": "^1.62.1",
@@ -63,7 +63,7 @@
     "@types/ws": "8.18.1",
     "agentic-os": "https://codeload.github.com/huijoohwee/agentic-os/tar.gz/bb71395e0b12a5aca2cfebff42bb84e5504bac76",
     "typescript": "7.0.2",
-    "vite": "8.2.1"
+    "vite": "8.2.6"
   },
   "engines": {
     "node": "^20.19.0 || >=22.12.0"

@@ -74,6 +74,7 @@ export class GameRuntime extends EventTarget {
   private configurationQueue: Promise<void> = Promise.resolve()
   private disposed = false
   private readonly resizeObserver: ResizeObserver
+  private resizeFrame = 0
   private readonly desiredCameraPosition = new Vector3()
   private readonly desiredLookTarget = new Vector3()
   private readonly cameraUp = new Vector3(0, 1, 0)
@@ -113,7 +114,11 @@ export class GameRuntime extends EventTarget {
     this.audio = new AudioEngine(this.manifestValue)
     this.assetManager = new AssetManager(database)
     this.animation = new AnimationController(this.manifestValue)
-    this.resizeObserver = new ResizeObserver(() => this.resize())
+    // Rendering updates the page, so it must not run while the browser is delivering size changes.
+    this.resizeObserver = new ResizeObserver(() => {
+      cancelAnimationFrame(this.resizeFrame)
+      this.resizeFrame = requestAnimationFrame(() => this.resize())
+    })
     this.resizeObserver.observe(canvas.parentElement ?? canvas)
     canvas.addEventListener('webglcontextlost', this.handleContextLost)
     canvas.addEventListener('webglcontextrestored', this.handleContextRestored)
@@ -353,6 +358,7 @@ export class GameRuntime extends EventTarget {
     this.spatialReview.invalidate()
     cancelAnimationFrame(this.animationFrame)
     this.resizeObserver.disconnect()
+    cancelAnimationFrame(this.resizeFrame)
     this.canvas.removeEventListener('webglcontextlost', this.handleContextLost)
     this.canvas.removeEventListener('webglcontextrestored', this.handleContextRestored)
     this.input.dispose()

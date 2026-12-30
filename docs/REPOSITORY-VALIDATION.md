@@ -54,6 +54,12 @@ stays running; a device started by this check stops. Failed restoration retains 
 existing final recovery attempt. The visionOS host UI test emits its full Xcode
 output so a failed assertion or launch can be diagnosed without another blind run.
 This bounded repair changes no test, gate, timeout or native application behavior.
+
+Hosted CI does not run `npm run native:check`; that needs a Mac with matching Xcode
+SDKs and stays a local check. The hosted build therefore runs on Linux, so a shortage
+of hosted Macs cannot fail a merge. Its browser checks use Playwright's Linux WebKit;
+run `npm run test:webkit` on a Mac for Mac-specific browser evidence.
+
 The required Integration Gate runs even when candidate generation fails, is
 cancelled or is skipped, and requires its dependency's explicit success before
 artifact verification. A skipped dependency must never appear as a green merge.

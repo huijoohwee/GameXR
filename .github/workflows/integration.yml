@@ -20,6 +20,10 @@ jobs:
     # No step here needs Xcode; native:check runs on a local Mac (docs/REPOSITORY-VALIDATION.md).
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
     steps:
       - name: Check out exact revision
         uses: actions/checkout@v6
@@ -31,25 +35,45 @@ jobs:
           node-version: 24
           cache: npm
       - name: Enforce shared owner reuse
-        uses: huijoohwee/agentic-os/.github/actions/owner-reuse@e9dc9bc42f6d008d9637d53a544e69b69ff1a57e
+        uses: huijoohwee/agentic-os/.github/actions/owner-reuse@9b306f5e0cb788a49a0824164999ff2b8702839a
         with:
           baseline: e0e668779cb12d412c7004386d6b1dc3a33b39af
       - name: Install locked dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund
+      # A merge normally puts on main exactly the content its pull request already tested. Git's tree ID proves
+      # that. A difference, a failed lookup or any doubt runs every test here as well.
+      - name: Look for this content's passed pull request test
+        id: tested
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          node node_modules/agentic-os/bin/agentic-os-ci-evidence.mjs tree --workflow=.github/workflows/integration.yml
+          "--job=Build candidate" "--step=Verify browser and release contracts" "--output=$RUNNER_TEMP/tested-tree.json"
       - name: Install Chromium and WebKit runtimes
+        if: steps.tested.outputs.reused != 'true'
         run: npx playwright install --with-deps chromium webkit
       - name: Verify mobile Safari-compatible runtime
+        if: steps.tested.outputs.reused != 'true'
         run: npm run test:webkit
       - name: Verify drone bench browser and transport
+        if: steps.tested.outputs.reused != 'true'
         run: npm run test:drone-browser
       - name: Verify phone-browser diagnostics
+        if: steps.tested.outputs.reused != 'true'
         run: npm run test:diagnostics-browser
       - name: Verify spatial scene review and conditional persistence
+        if: steps.tested.outputs.reused != 'true'
         run: npm run test:spatial
       - name: Verify drone plan provenance
         run: python3 docs/drone/evidence/check.py
       - name: Verify browser and release contracts
+        if: steps.tested.outputs.reused != 'true'
         run: npm run check
+      # Main always builds, checks and uploads its own release candidate.
+      - name: Build the release candidate for already tested content
+        if: steps.tested.outputs.reused == 'true'
+        run: npm run check:candidate
       - name: Verify Apex contract
         run: npm run check:apex
       - name: Upload immutable candidate

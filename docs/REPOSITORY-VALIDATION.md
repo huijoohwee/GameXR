@@ -60,6 +60,11 @@ SDKs and stays a local check. The hosted build therefore runs on Linux, so a sho
 of hosted Macs cannot fail a merge. Its browser checks use Playwright's Linux WebKit;
 run `npm run test:webkit` on a Mac for Mac-specific browser evidence.
 
+On `main`, the browser and source tests are skipped when Git shows the same tree that the
+merged pull request already tested and GitHub records that test as passed within a day. The
+release candidate is still built, checked and uploaded for the exact `main` revision, and
+the Integration Gate still verifies it. Any difference, error or doubt runs every test.
+
 The required Integration Gate runs even when candidate generation fails, is
 cancelled or is skipped, and requires its dependency's explicit success before
 artifact verification. A skipped dependency must never appear as a green merge.

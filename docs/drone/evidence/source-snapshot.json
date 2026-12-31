@@ -19,7 +19,7 @@
   "verifier_sha256": "6a994266aa40ba43ca25ef95d5cd8122f314e0a90d6396a199f6bd332b1fb1f6",
   "files": {
     ".agentic-os.json": "be574a149bec0f7a9f8e0f1ce1a09676090cb88af8e3adaf850129d6c297b3db",
-    ".github/workflows/integration.yml": "d6d76fd4d94beff17d11575129a3c35b8e99104c63f6afa36afa7b332e6fc746",
+    ".github/workflows/integration.yml": "426edaad829745a42dbdd273238f81d82c4118093fa054562dfbcafb430ce8f4",
     ".gitignore": "b0837f1aab499996910a1e156818a550430c3bfb794fe624162b20812db6eb57",
     "LICENSE": "f7335e73f1f103f1e05622cd5134d42fe1527e6a84acefcbdf09aaee9bdcc78f",
     "README.md": "fe5cbeb040f767fb84146e51a31f79e47737ed2ce6a505ef03970a496613009e",
@@ -151,7 +151,7 @@
     "tests/flight-simulation.test.ts": "f57fc8eb46a36f13b7b4da3a08a3faa46a824a9fa84bab0a9f30d8846f9d494a",
     "tests/game-directory.test.ts": "0f7b1c0ee4f838e9fef197ae7a5a1be25ffbc50e0e504b2c076971bca253eadc",
     "tests/input-controller.test.ts": "6174eb323a464a33b6e6a3893c5be3ae5d53bbc3fc255e539dc9d6a31377b13e",
-    "tests/integration-workflow.test.ts": "a96fcb859b4143094c04cae096db29f645476eba4f0acdb6df0335d824d5c661",
+    "tests/integration-workflow.test.ts": "52c2959bcd8ee14c05f5e0dd8b12be9679e4f7e048b61032d73df550954024e7",
     "tests/manifest.test.ts": "9c7813bd40203aecb608fa2a34f635975f36d126ea12736cb825eeb904941ca6",
     "tests/mcp-contract.test.ts": "897e7f783b70c1b6f3f8cfb9731ac29548846202da13313f4afa044c401e0516",
     "tests/mobile-motion-ui.test.ts": "005c9aa0ed8b66f30b50bcbf736fb44f8af6303aec2b2cde7f05736cccb4b6ce",

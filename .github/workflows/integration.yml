@@ -35,7 +35,7 @@ jobs:
           node-version: 24
           cache: npm
       - name: Enforce shared owner reuse
-        uses: huijoohwee/agentic-os/.github/actions/owner-reuse@9b306f5e0cb788a49a0824164999ff2b8702839a
+        uses: huijoohwee/agentic-os/.github/actions/owner-reuse@a8fc77e163b8d5517a4a7f471fe3dcc5e31a52ae
         with:
           baseline: e0e668779cb12d412c7004386d6b1dc3a33b39af
       - name: Install locked dependencies

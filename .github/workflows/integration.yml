@@ -78,6 +78,10 @@ jobs:
         run: npm run check:candidate
       - name: Verify Apex contract
         run: npm run check:apex
+      - name: Keep the evidence of a failed browser test
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with: { name: browser-test-results, path: test-results, if-no-files-found: ignore, retention-days: 7 }
       - name: Upload immutable candidate
         uses: actions/upload-artifact@v6
         with:

@@ -65,6 +65,11 @@ merged pull request already tested and GitHub records that test as passed within
 release candidate is still built, checked and uploaded for the exact `main` revision, and
 the Integration Gate still verifies it. Any difference, error or doubt runs every test.
 
+The spatial browser tests run once per pull request. The full check runs them whenever it
+selects `spatial`; before that, their own step reads the same plan and runs them only when it
+does not. A failed or unclear plan runs them there. Until 2026-12-31 every broad change ran
+all 15 tests twice, which cost 64 to 104 seconds on Linux runners.
+
 The required Integration Gate runs even when candidate generation fails, is
 cancelled or is skipped, and requires its dependency's explicit success before
 artifact verification. A skipped dependency must never appear as a green merge.

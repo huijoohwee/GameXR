@@ -62,9 +62,11 @@ jobs:
       - name: Verify phone-browser diagnostics
         if: steps.tested.outputs.reused != 'true'
         run: npm run test:diagnostics-browser
+      # The full check below runs these same tests when it selects "spatial". A failed or unclear preview runs them here.
       - name: Verify spatial scene review and conditional persistence
         if: steps.tested.outputs.reused != 'true'
-        run: npm run test:spatial
+        run: >-
+          npm run --silent check:plan | grep -q '"id": "spatial"' || npm run test:spatial
       - name: Verify drone plan provenance
         run: python3 docs/drone/evidence/check.py
       - name: Verify browser and release contracts

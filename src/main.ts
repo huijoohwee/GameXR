@@ -66,6 +66,18 @@ async function boot(): Promise<void> {
   strategy?.initialize()
   const controller = new AppController(runtime, database)
   await controller.initialize()
+  const openPanel = async (button: HTMLButtonElement, load: () => Promise<void>): Promise<void> => {
+    button.disabled = true
+    try {
+      // The game loop has already stopped when pausing fails to draw its last frame, so the panel may open.
+      try { runtime.pause() } catch (error) { console.error('[GameXR] paused frame failed:', error) }
+      await load()
+    } catch (error) {
+      console.error(`[GameXR] ${button.textContent} panel failed:`, error)
+      const status = document.getElementById('stage-status')
+      if (status) status.textContent = `The ${button.textContent} panel could not open. Reload the page and try again.`
+    } finally { button.disabled = false }
+  }
   let dronePanel: import('./drone/DronePanel.ts').DronePanel | null = null
   const droneButton = document.createElement('button')
   droneButton.className = 'icon-button'
@@ -73,31 +85,22 @@ async function boot(): Promise<void> {
   droneButton.id = 'open-drone'
   droneButton.textContent = 'Drone'
   document.getElementById('open-config')?.before(droneButton)
-  droneButton.addEventListener('click', async () => {
-    if (dronePanel?.open) return
-    droneButton.disabled = true
-    runtime.pause()
-    try {
+  droneButton.addEventListener('click', () => {
+    if (!dronePanel?.open) void openPanel(droneButton, async () => {
       const { DronePanel } = await import('./drone/DronePanel.ts')
       dronePanel = new DronePanel()
-    } catch (error) {
-      console.error('[GameXR] drone panel failed:', error)
-    } finally { droneButton.disabled = false }
+    })
   })
   let diagnosticsPanel: import('./drone/diagnostics/DiagnosticsPanel.ts').DiagnosticsPanel | null = null
   const diagnosticsButton = document.createElement('button')
   diagnosticsButton.className = 'icon-button'; diagnosticsButton.id = 'open-diagnostics'
   diagnosticsButton.textContent = 'Diagnostics'; diagnosticsButton.type = 'button'
   droneButton.after(diagnosticsButton)
-  diagnosticsButton.addEventListener('click', async () => {
-    if (diagnosticsPanel?.open) return
-    diagnosticsButton.disabled = true; runtime.pause()
-    try {
+  diagnosticsButton.addEventListener('click', () => {
+    if (!diagnosticsPanel?.open) void openPanel(diagnosticsButton, async () => {
       const { DiagnosticsPanel } = await import('./drone/diagnostics/DiagnosticsPanel.ts')
       diagnosticsPanel = new DiagnosticsPanel()
-    } catch (error) {
-      console.error('[GameXR] diagnostics panel failed:', error)
-    } finally { diagnosticsButton.disabled = false }
+    })
   })
   const entryParams = new URL(location.href).searchParams
   if (entryParams.get('drone') === '1') droneButton.click()

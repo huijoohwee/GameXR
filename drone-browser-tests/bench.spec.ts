@@ -1,5 +1,17 @@
 import { expect, test, type Page } from '@playwright/test'
 
+// A failed run on another machine is explained by what its page reported.
+const reported: string[] = []
+test.beforeEach(({ page }) => {
+  reported.length = 0
+  page.on('pageerror', error => reported.push(`page error: ${error.message}`))
+  page.on('console', message => { if (message.type() === 'error') reported.push(`console: ${message.text()}`) })
+  page.on('requestfailed', request => reported.push(`request failed: ${request.url()} ${request.failure()?.errorText}`))
+})
+test.afterEach(({}, info) => {
+  if (info.status !== info.expectedStatus) console.log([`Page reports for "${info.title}":`, ...reported.slice(0, 40)].join('\n'))
+})
+
 async function openBench(page: Page) {
   await page.goto('/gamexr/games/spatial-flight-lab/')
   await page.getByRole('button', { name: 'Drone', exact: true }).click()
@@ -93,4 +105,32 @@ test('browser event-loop stall expires authority without automatically restoring
   await expectInhibited(page)
   await expect(page.locator('#drone-throttle')).toHaveValue('0')
   await expect(page.getByRole('button', { name: 'Enable bench control' })).toBeEnabled()
+})
+
+for (const [name, dialog] of [['Drone', 'Drone bench'], ['Diagnostics', 'USB diagnostics']] as const) {
+  test(`${name} opens even when the paused game cannot draw its last frame`, async ({ page }) => {
+    await page.addInitScript(() => {
+      const draw = WebGL2RenderingContext.prototype.clear
+      WebGL2RenderingContext.prototype.clear = function (mask) {
+        if (document.documentElement.dataset.failDraw) throw new Error('lost graphics context')
+        draw.call(this, mask)
+      }
+    })
+    await page.goto('/gamexr/games/spatial-flight-lab/')
+    const button = page.getByRole('button', { name, exact: true })
+    await button.waitFor()
+    await page.evaluate(() => { document.documentElement.dataset.failDraw = '1' })
+    await button.click()
+    await expect(page.getByRole('dialog', { name: dialog })).toBeVisible()
+    await expect(button).toBeEnabled()
+  })
+}
+
+test('a panel that cannot load says so and leaves its button usable', async ({ page }) => {
+  await page.route('**/assets/DronePanel-*.js', route => route.abort())
+  await page.goto('/gamexr/games/spatial-flight-lab/')
+  const button = page.getByRole('button', { name: 'Drone', exact: true })
+  await button.click()
+  await expect(page.locator('#stage-status')).toHaveText('The Drone panel could not open. Reload the page and try again.')
+  await expect(button).toBeEnabled()
 })
